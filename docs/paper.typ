@@ -21,6 +21,7 @@
 == Methodology
 == Results
 = Related works: advanced techniques
+#include "ideas.typ"
 = Conclusion
 = Acknowledgement
 #bibliography("works.yml")
