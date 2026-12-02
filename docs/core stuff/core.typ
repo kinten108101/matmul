@@ -10,4 +10,19 @@ $
 &);
 $
 
-The algorithm proceeds as follows. 
+The algorithm proceeds as follows. We iterate over M and N, which equals to two for-loops. We calculate each cell $O_(i,j)$, which requires accessing $A_(i,:)$ and $B_(:,j)$, such that
+
+$
+&"for" ("int" i = 0; i < M; i++)#nl
+&#h(4pt) "for" ("int" j = 0; j < K; j++)#nl
+&#h(4pt) #h(4pt);
+$
+
+Finally, the algorithm is used as a library function
+
+$
+&"ret" = "matmul"(a, M, N, , N, K, c)#nl
+&"if" ("ret" eq.not 0) {#nl
+&#h(4pt) "goto" "err"#nl
+&}#nl
+$
