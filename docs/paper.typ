@@ -1,15 +1,27 @@
+#import "strassen stuff/strassen.typ"
+= Background: analysis of parallel algorithms
 = Contributions
 #include "contribution.typ"
-= Constraints
+= Methodology
+== Constraints
 #include "constraints.typ"
-= Background: analysis of parallel algorithms
-= Simple matrix multiplication
+== Core: Simple matrix multiplication
 #include "core stuff/core.typ"
-= Dynamic programming
-= Algorithmic parallelization
-= Distributed-memory concurrency
+== Strassen: Dynamic programming
+#strassen.basic
+== Algorithmic parallelization
+=== Parallelizing Core
+=== Parallelizing Strassen
+#strassen.openmp
+== Distributed-memory concurrency
+=== Distributing Core
+=== Distributing Strassen
+#strassen.openmpi
 = Evaluation
+== Methodology
+== Results
 = Related works: advanced techniques
+= Conclusion
 = Acknowledgement
 #bibliography("works.yml")
 // vi: set nowrap:
