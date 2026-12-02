@@ -21,3 +21,18 @@ The function `strassen()` is first enclosed in a `#pragma omp parallel`, followi
 
 
 ## MPI
+
+MPI has a downside to OpenMP is that MPI does not have dedicated tasking like OpenMP, and since each node has its own memory and runs its own program, workaounds must be implemented.
+
+The general concept is to break the calculation down, one whole layer at a time, so 1 calculation becomes 7, 7 becomes 343. These calculations are then distributed to all other processors, including itself. Once it's done, the root node (node 0) collects and combine all of them into the final resulting matrix.
+
+`mat_mul()`: Sends all other ranks other than 0 to `worker()` awaiting data. Rank 0 unrolls the algorithm, packs the matrices to calculate into buffers L and R, M being the result matrices buffer, then ship them off to other processors using `MPI_Send()`. Once the workers finish all calculations, they are combined back into the resultimg matrix using `combine()`.  
+`expand()`: Very similar to Strassen algorithm itself, except it's job is to pack the matrices to do the Strassen algorithm instead of actually doing it (+ initial addition/subtraction). Only the root node calls this.  
+`worker()`: Wrapper function in charge of receiving operands from `mat_mul()` using `MPI_Recv()`, and sends result back to root node once it's done. Nodes that are not the root node will call this.  
+`combine()`: Called by the root node to assemble the resulting matrices from other workers into the final matrix. It works back from the bottom up, forming square matrices from smaller matrices from the layer above it.  
+`strassen()` is kept the same and is where the main calculation is done. It is sequential, and as such is viable to be parallelized by OpenMP.
+
+
+## OpenMP + MPI Hybrid
+
+The program is kept exactly the same as MPI, but `strassen()` now has parallel tasking just like OpenMP. `expand()` also has tasking but generally is not worth because the depth usually hovers around 1-2, translating to 1-343 processors total.

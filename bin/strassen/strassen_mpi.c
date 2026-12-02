@@ -453,12 +453,12 @@ float *mat_mul(float* a, float *b, int m, int n, int p) {
 
     int D = unroll_depth(size, N);   // Strassen levels split across ranks
     int leaves = pow_7(D);         // 7^D independent products
-    int ln = N >> D;               // size of each product
-    size_t lq = (size_t)ln * ln;
+    int leaf_size = N >> D;               // size of each product
+    size_t lq = (size_t)leaf_size * leaf_size;
     assert(lq <= INT_MAX);
 
     if (rank != 0) {
-        worker(rank, size, leaves, ln);
+        worker(rank, size, leaves, leaf_size);
         return NULL;
     }
 
@@ -489,7 +489,7 @@ float *mat_mul(float* a, float *b, int m, int n, int p) {
 
     // Rank 0 computes its own share
     for (int i = 0; i < leaves; i += size)
-        strassen(L + i * lq, R + i * lq, M + i * lq, ln);
+        strassen(L + i * lq, R + i * lq, M + i * lq, leaf_size);
 
     // Collect the products computed by the other ranks
     for (int i = 0; i < leaves; i++) {
