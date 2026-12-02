@@ -1,11 +1,7 @@
 // 3: size n mismatch between matA and matB
 int matmul(float *matA, int matA_h, int matA_w, float *matB, int matB_h, int matB_w, float *matOut) {
-	int m = matA_h;
-	if (matA_w != matB_h) {
-		return 3;
-	}
-	int n = matA_w;
-	int k = matB_w;
+	if (matA_w != matB_h) return 3;
+	int m = matA_h, n = matA_w, k = matB_w;
 	for (int i = 0; i < m; i++) {
 		for (int j = 0; j < k; j++) {
 			float acc = 0;
