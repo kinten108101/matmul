@@ -1,4 +1,5 @@
 #import "strassen stuff/strassen.typ"
+#import "evaluation/evaluation.typ"
 = Background: analysis of parallel algorithms
 = Contributions
 #include "contribution.typ"
@@ -19,7 +20,9 @@
 #strassen.openmpi
 = Evaluation
 == Methodology
+#evaluation.methodology
 == Results
+#evaluation.strassen
 = Related works: advanced techniques
 #include "ideas.typ"
 = Conclusion
